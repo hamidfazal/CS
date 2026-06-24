@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardiogenic Shock · Dr. Hamid Fazal's Cardiology Series</title>
+    <style>
+        /* ── reset & base ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f5f9fe;
+            color: #1e2b3c;
+            line-height: 1.7;
+            padding: 0 1rem 2rem;
+        }
+        a {
+            color: #1a5c9e;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #b22234;
+            text-decoration: underline;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(10, 30, 60, 0.08);
+            overflow: hidden;
+            padding: 2rem 2.5rem 2rem;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 0 0.5rem 1.5rem;
+            }
+            .container {
+                padding: 1.25rem 1.25rem 1.5rem;
+                border-radius: 18px;
+            }
+        }
+
+        /* ── typography ── */
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0b2a4a;
+        }
+        h1 {
+            font-size: 2.6rem;
+            line-height: 1.2;
+        }
+        h2 {
+            font-size: 1.9rem;
+            margin-top: 2.8rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 3px solid #e6eef9;
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+            color: #1a4a7a;
+        }
+        h4 {
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.4rem;
+            color: #1e3b5a;
+        }
+        p {
+            margin-bottom: 1.2rem;
+        }
+        .text-small {
+            font-size: 0.92rem;
+            color: #3a4f68;
+        }
+
+        /* ── hero ── */
+        .hero {
+            background: linear-gradient(145deg, #f0f7ff 0%, #ffffff 100%);
+            padding: 2.2rem 1.8rem 2rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(26, 92, 158, 0.10);
+            position: relative;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #1a5c9e;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 0.8rem;
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.25rem;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: #2c4b6e;
+            font-weight: 400;
+            margin-top: 0.2rem;
+            margin-bottom: 0.6rem;
+        }
+        .hero .tagline {
+            font-size: 1rem;
+            color: #4a6a8e;
+            border-left: 4px solid #b22234;
+            padding-left: 1.2rem;
+            font-style: italic;
+            margin-top: 0.6rem;
+            opacity: 0.9;
+        }
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+            .hero {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        /* ── author card ── */
+        .author-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            background: #f6faff;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin: 1.8rem 0 2.2rem;
+            border: 1px solid #dfeaf7;
+            align-items: flex-start;
+        }
+        .author-avatar {
+            flex: 0 0 120px;
+        }
+        .author-avatar img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(0, 20, 50, 0.12);
+            background: #dfeaf7;
+        }
+        .author-info {
+            flex: 1;
+            min-width: 200px;
+        }
+        .author-info .name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0b2a4a;
+            margin-bottom: 0.1rem;
+        }
+        .author-info .creds {
+            font-size: 0.95rem;
+            color: #2c5a7a;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .author-info .bio {
+            font-size: 0.98rem;
+            color: #1f3a55;
+            margin-bottom: 0.8rem;
+        }
+        .author-info .quote {
+            font-style: italic;
+            color: #1a5c9e;
+            border-left: 3px solid #b22234;
+            padding-left: 1rem;
+            font-size: 0.98rem;
+            margin: 0.6rem 0 0.8rem;
+        }
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.6rem;
+            margin-top: 0.4rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #e1ecfa;
+            color: #0b3a6a;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 1px solid rgba(26, 92, 158, 0.15);
+        }
+        .badge-red {
+            background: #fce8e8;
+            color: #a51e2a;
+            border-color: rgba(178, 34, 52, 0.20);
+        }
+        @media (max-width: 550px) {
+            .author-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 1.5rem 1rem;
+            }
+            .author-info .quote {
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px solid #b22234;
+                padding-top: 0.6rem;
+            }
+            .badge-group {
+                justify-content: center;
+            }
+        }
+
+        /* ── toc (sticky) ── */
+        .toc-wrapper {
+            position: sticky;
+            top: 1rem;
+            z-index: 20;
+            background: #ffffffdd;
+            backdrop-filter: blur(6px);
+            border-radius: 18px;
+            padding: 1rem 1.5rem 0.8rem;
+            margin: 1.2rem 0 1.8rem;
+            border: 1px solid #dce8f5;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+        }
+        .toc-wrapper summary {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #0b2a4a;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .toc-wrapper summary::marker {
+            color: #1a5c9e;
+        }
+        .toc-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+            padding-top: 0.6rem;
+            margin-top: 0.3rem;
+            border-top: 1px solid #e6eef9;
+        }
+        .toc-grid a {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #1a4a7a;
+            padding: 0.15rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.15s;
+        }
+        .toc-grid a:hover {
+            border-bottom-color: #b22234;
+            color: #b22234;
+            text-decoration: none;
+        }
+        @media (max-width: 600px) {
+            .toc-wrapper {
+                padding: 0.8rem 1rem;
+            }
+            .toc-grid a {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ── cards & boxes ── */
+        .card {
+            background: #fbfdff;
+            border-radius: 20px;
+            padding: 1.5rem 1.8rem;
+            margin: 1.6rem 0;
+            border: 1px solid #e3edf9;
+            box-shadow: 0 4px 12px rgba(0, 20, 40, 0.02);
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            border-color: #b8d0e8;
+            box-shadow: 0 8px 24px rgba(26, 92, 158, 0.06);
+        }
+        .card-blue {
+            background: #f0f7ff;
+            border-left: 6px solid #1a5c9e;
+        }
+        .card-red {
+            background: #fef6f5;
+            border-left: 6px solid #b22234;
+        }
+        .card-green {
+            background: #f2faf5;
+            border-left: 6px solid #1e7e4a;
+        }
+        .card-gold {
+            background: #fefcf0;
+            border-left: 6px solid #b8860b;
+        }
+        .card-plain {
+            background: #ffffff;
+        }
+
+        .highlight-box {
+            background: #e6f0fc;
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.4rem 0;
+            border: 1px solid #caddf0;
+        }
+        .highlight-box strong {
+            color: #0b3a6a;
+        }
+
+        .pearl-card {
+            background: #f2f8ff;
+            border-radius: 18px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #d0e2f5;
+            box-shadow: 0 2px 8px rgba(26, 92, 158, 0.04);
+        }
+        .pearl-card::before {
+            content: "◆ ";
+            color: #1a5c9e;
+            font-weight: 700;
+        }
+
+        .take-home {
+            background: #e9f1fa;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin: 2rem 0 1.5rem;
+            border: 2px solid #1a5c9e20;
+        }
+        .take-home h3 {
+            margin-top: 0;
+            color: #0b2a4a;
+        }
+        .take-home ul {
+            list-style: none;
+            padding: 0;
+        }
+        .take-home li {
+            padding: 0.35rem 0 0.35rem 1.8rem;
+            position: relative;
+            border-bottom: 1px solid #d6e5f5;
+        }
+        .take-home li:last-child {
+            border-bottom: none;
+        }
+        .take-home li::before {
+            content: "✓ ";
+            color: #1a5c9e;
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+        }
+
+        /* ── tables ── */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: 16px;
+            border: 1px solid #e3edf9;
+            background: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            min-width: 500px;
+        }
+        th {
+            background: #e7f0fa;
+            color: #0b2a4a;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid #caddf0;
+        }
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid #e6edf5;
+            vertical-align: top;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:hover td {
+            background: #f6faff;
+        }
+
+        /* ── algorithm / step list ── */
+        .step-list {
+            counter-reset: step;
+            padding: 0;
+            list-style: none;
+            margin: 1rem 0 1.5rem;
+        }
+        .step-list li {
+            counter-increment: step;
+            padding: 0.6rem 0 0.6rem 2.8rem;
+            position: relative;
+            border-bottom: 1px solid #eef3f9;
+        }
+        .step-list li::before {
+            content: counter(step);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a5c9e;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            width: 1.8rem;
+            height: 1.8rem;
+            border-radius: 40px;
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+        }
+        .step-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ── ecg box ── */
+        .ecg-box {
+            background: #f2f7fe;
+            border-radius: 18px;
+            padding: 1.2rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 2px dashed #1a5c9e60;
+            font-family: 'Courier New', monospace;
+            font-size: 0.92rem;
+        }
+        .ecg-box strong {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #0b2a4a;
+        }
+
+        /* ── drug summary ── */
+        .drug-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 0.8rem 1.2rem;
+            margin: 1rem 0;
+        }
+        .drug-item {
+            background: #f6faff;
+            padding: 0.6rem 1rem;
+            border-radius: 14px;
+            border: 1px solid #dce8f5;
+            font-size: 0.9rem;
+        }
+        .drug-item strong {
+            display: block;
+            color: #0b2a4a;
+        }
+
+        /* ── complications / pitfalls grid ── */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .grid-2 .card {
+            margin: 0;
+        }
+        @media (max-width: 650px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── references ── */
+        .ref-list {
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: #1f3a55;
+        }
+        .ref-list li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* ── footer ── */
+        .footer {
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e6eef9;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #3d5f7f;
+        }
+        .footer .brand {
+            font-weight: 600;
+            color: #0b2a4a;
+            letter-spacing: 0.02em;
+        }
+        .footer .sep {
+            color: #b22234;
+            margin: 0 0.4rem;
+        }
+
+        /* ── print ── */
+        @media print {
+            body {
+                background: #fff;
+                padding: 0.2in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                border-radius: 0;
+                padding: 0.5in;
+            }
+            .toc-wrapper {
+                position: static;
+                background: #f5f5f5;
+                backdrop-filter: none;
+                border: 1px solid #aaa;
+            }
+            .hero {
+                background: #f5f5f5;
+                border: 1px solid #aaa;
+            }
+            .author-card {
+                background: #f5f5f5;
+                border: 1px solid #aaa;
+            }
+            .card,
+            .card-blue,
+            .card-red,
+            .card-green,
+            .card-gold {
+                border: 1px solid #ccc;
+                box-shadow: none;
+                background: #fafafa;
+            }
+            .no-print {
+                display: none !important;
+            }
+            a {
+                color: #000 !important;
+                text-decoration: underline !important;
+            }
+        }
+
+        /* ── utilities ── */
+        .mt-1 {
+            margin-top: 1rem;
+        }
+        .mt-2 {
+            margin-top: 2rem;
+        }
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+        .fw-600 {
+            font-weight: 600;
+        }
+        .text-red {
+            color: #b22234;
+        }
+        .text-blue {
+            color: #1a5c9e;
+        }
+        .small-caps {
+            font-variant: small-caps;
+            letter-spacing: 0.03em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ═══ HERO ═══ -->
+        <header class="hero">
+            <div class="hero-badge">Clinical Cardiology &amp; Cardiovascular Medicine Series</div>
+            <h1>Cardiogenic Shock</h1>
+            <div class="subtitle">A Clinical Approach to the Failing Pump</div>
+            <div class="tagline">"Exploring cardiovascular medicine through clinical reasoning, evidence, and compassionate care."</div>
+        </header>
+
+        <!-- ═══ AUTHOR CARD ═══ -->
+        <section class="author-card">
+            <div class="author-avatar">
+                <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" />
+            </div>
+            <div class="author-info">
+                <div class="name">Dr. Hamid Fazal</div>
+                <div class="creds">MBBS, MD, ECFMG Certified, PGD (Nutrition)</div>
+                <div class="bio">
+                    Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Cardiology, Preventive Cardiology,
+                    Heart Failure, Hypertension, Vascular Medicine, Clinical Nutrition, Neuropsychiatry, Community Medicine,
+                    and Medical Education. His educational philosophy emphasizes clinical reasoning, bedside medicine,
+                    evidence-based practice, and compassionate patient-centered care. Through this series, he aims to bridge
+                    theoretical knowledge with practical real-world cardiovascular medicine, helping learners develop deep
+                    understanding rather than rote memorization.
+                </div>
+                <div class="quote">"Exploring cardiovascular medicine through clinical reasoning, evidence, and compassionate care."</div>
+                <div class="badge-group">
+                    <span class="badge">Internal Medicine</span>
+                    <span class="badge">Cardiology</span>
+                    <span class="badge badge-red">Preventive Cardiology</span>
+                    <span class="badge">Heart Failure</span>
+                    <span class="badge">Hypertension</span>
+                    <span class="badge">Vascular Medicine</span>
+                    <span class="badge">Clinical Nutrition</span>
+                    <span class="badge">Medical Education</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ TABLE OF CONTENTS (sticky) ═══ -->
+        <nav class="toc-wrapper no-print">
+            <details open>
+                <summary>📖 Table of Contents</summary>
+                <div class="toc-grid">
+                    <a href="#objectives">Learning Objectives</a>
+                    <a href="#introduction">Introduction</a>
+                    <a href="#pathophysiology">Pathophysiology</a>
+                    <a href="#clinical-reasoning">Clinical Reasoning</a>
+                    <a href="#differential">Differential Diagnosis</a>
+                    <a href="#diagnostic">Diagnostic Approach</a>
+                    <a href="#management">Management</a>
+                    <a href="#complications">Complications</a>
+                    <a href="#pitfalls">Pitfalls</a>
+                    <a href="#pearls">Clinical Pearls</a>
+                    <a href="#takehome">Take-Home Messages</a>
+                    <a href="#references">References</a>
+                </div>
+            </details>
+        </nav>
+
+        <!-- ═══ LEARNING OBJECTIVES ═══ -->
+        <section id="objectives">
+            <h2>Learning Objectives</h2>
+            <div class="card card-blue">
+                <ul style="list-style:none;padding:0;margin:0;">
+                    <li style="padding:0.3rem 0 0.3rem 1.6rem;position:relative;">✦ Define cardiogenic shock and identify its key hemodynamic features.</li>
+                    <li style="padding:0.3rem 0 0.3rem 1.6rem;position:relative;">✦ Differentiate cardiogenic shock from other causes of hypotension and hypoperfusion.</li>
+                    <li style="padding:0.3rem 0 0.3rem 1.6rem;position:relative;">✦ Apply a structured bedside approach to diagnosis and risk stratification.</li>
+                    <li style="padding:0.3rem 0 0.3rem 1.6rem;position:relative;">✦ Formulate an evidence-based management strategy, from stabilization to definitive therapy.</li>
+                    <li style="padding:0.3rem 0 0.3rem 1.6rem;position:relative;">✦ Recognize common pitfalls and cognitive errors in the care of cardiogenic shock.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ═══ INTRODUCTION ═══ -->
+        <section id="introduction">
+            <h2>Clinical Introduction</h2>
+            <p><strong>Scenario:</strong> A 68-year-old man with a history of anterior STEMI three days ago is now increasingly dyspnoeic, cold, and clammy. His blood pressure is 82/54 mmHg, heart rate 118 bpm, and oxygen saturation 91% on 4 L nasal cannula. He is confused, oliguric, and his extremities are mottled. The bedside nurse calls you urgently.</p>
+            <p>This is the archetypal presentation of <strong>cardiogenic shock</strong> — a state of inadequate tissue perfusion due to primary cardiac dysfunction. In this session, we will move beyond the textbook definition and explore how to think, evaluate, and act at the bedside. Cardiogenic shock remains one of the most lethal conditions in cardiovascular medicine, with mortality rates that have stubbornly remained high despite advances in reperfusion and mechanical support. But early recognition and a systematic approach can save lives.</p>
+            <div class="highlight-box">
+                <strong>🔑 Core concept:</strong> Cardiogenic shock is not a single disease but a final common pathway of severe pump failure. The clinical picture is driven by a vicious cycle: low cardiac output → hypotension → coronary hypoperfusion → worsening myocardial function → further drop in output.
+            </div>
+        </section>
+
+        <!-- ═══ PATHOPHYSIOLOGY ═══ -->
+        <section id="pathophysiology">
+            <h2>Basic Science and Pathophysiology</h2>
+            <p>To understand cardiogenic shock, we must first appreciate the determinants of cardiac output: <strong>stroke volume</strong> (preload, afterload, contractility) and <strong>heart rate</strong>. In cardiogenic shock, the dominant defect is a profound reduction in contractility, often compounded by arrhythmias, valvular dysfunction, or mechanical complications.</p>
+            <p>The hallmark is a <strong>low cardiac index</strong> (&lt; 2.2 L/min/m²) with elevated <strong>filling pressures</strong> (pulmonary capillary wedge pressure &gt; 15 mmHg). This results in systemic hypoperfusion and congestion. As the heart fails to generate sufficient forward flow, compensatory mechanisms — systemic vasoconstriction, tachycardia, and fluid retention — attempt to maintain perfusion pressure. However, these responses increase myocardial oxygen demand and afterload, further impairing ventricular performance. This is the <strong>shock spiral</strong>.</p>
+            <div class="card card-red">
+                <h4 style="margin-top:0;color:#8a1e2a;">The Shock Spiral</h4>
+                <p style="margin-bottom:0.4rem;">↓ Cardiac output → ↓ Coronary perfusion → ↓ Myocardial contractility → ↓ Stroke volume → ↓ Cardiac output (worsening) + ↑ SVR → ↑ Afterload → ↑ LV wall stress → ↑ O₂ demand → ischemia → further dysfunction.</p>
+                <p style="margin-bottom:0;"><em>Breaking this spiral requires prompt identification of the underlying cause and targeted intervention.</em></p>
+            </div>
+            <p>Common aetiologies include acute myocardial infarction (most frequent), decompensated heart failure, fulminant myocarditis, severe valvular disease (e.g., acute mitral regurgitation, aortic stenosis), arrhythmias, and post-cardiotomy syndrome. In each case, the pathophysiology is driven by a critical reduction in the heart's pumping ability, but the specific mechanics and therapeutic targets differ.</p>
+        </section>
+
+        <!-- ═══ CLINICAL REASONING ═══ -->
+        <section id="clinical-reasoning">
+            <h2>Clinical Reasoning</h2>
+            <p>When I walk into the room of a patient with suspected cardiogenic shock, I am not thinking about a checklist — I am thinking about <strong>story</strong>. Why did this patient's heart fail? Is it acute ischemia, a mechanical problem, or a rhythm disturbance? What is the trajectory? Is the patient deteriorating rapidly or stabilising? These questions guide my examination and immediate actions.</p>
+            <div class="card card-blue">
+                <h4 style="margin-top:0;">Bedside Reasoning: The Three Questions</h4>
+                <ol style="padding-left:1.2rem;margin-bottom:0;">
+                    <li><strong>Is this truly cardiogenic shock?</strong> — Exclude other causes of shock (hypovolaemia, sepsis, obstruction).</li>
+                    <li><strong>What is the primary mechanism?</strong> — Ischemia, mechanical (rupture/regurgitation), arrhythmia, or non-ischemic pump failure?</li>
+                    <li><strong>How severe is it?</strong> — Use clinical signs, lactate, and hemodynamic parameters to assess risk and urgency.</li>
+                </ol>
+            </div>
+            <p>The mental model I teach residents is to think of the heart as a pump with three key determinants: <strong>preload</strong> (venous return), <strong>contractility</strong> (muscle function), and <strong>afterload</strong> (resistance against which it pumps). In cardiogenic shock, contractility is the primary problem, but preload and afterload are often secondarily deranged. By evaluating each component at the bedside — jugular venous pressure, peripheral pulses, and skin perfusion — we can build a coherent physiological picture before we even see the echocardiogram.</p>
+        </section>
+
+        <!-- ═══ DIFFERENTIAL DIAGNOSIS ═══ -->
+        <section id="differential">
+            <h2>Differential Diagnosis</h2>
+            <p>Distinguishing cardiogenic shock from other forms of shock is critical, as management diverges sharply. The following table summarises key differentiating features.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Cardiogenic Shock</th>
+                            <th>Hypovolaemic Shock</th>
+                            <th>Distributive (Septic) Shock</th>
+                            <th>Obstructive Shock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>JVP / CVP</strong></td>
+                            <td>↑↑ (elevated)</td>
+                            <td>↓ (low/flat)</td>
+                            <td>↓ or normal</td>
+                            <td>↑↑ (elevated)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pulmonary oedema</strong></td>
+                            <td>Common</td>
+                            <td>Rare</td>
+                            <td>Rare (ARDS possible)</td>
+                            <td>Possible</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Skin</strong></td>
+                            <td>Cold, clammy, mottled</td>
+                            <td>Cold, pale, dry</td>
+                            <td>Warm, flushed (early)</td>
+                            <td>Cold, clammy</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cardiac output</strong></td>
+                            <td>↓ ↓</td>
+                            <td>↓</td>
+                            <td>↑ or normal (early)</td>
+                            <td>↓ ↓</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SVR</strong></td>
+                            <td>↑ ↑</td>
+                            <td>↑</td>
+                            <td>↓ ↓</td>
+                            <td>↑</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lactate</strong></td>
+                            <td>↑ (tissue hypoperfusion)</td>
+                            <td>↑</td>
+                            <td>↑ ↑</td>
+                            <td>↑</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card card-gold">
+                <h4 style="margin-top:0;">Key Discriminator</h4>
+                <p style="margin-bottom:0;">The presence of <strong>elevated jugular venous pressure</strong> with <strong>pulmonary congestion</strong> and <strong>cool extremities</strong> strongly favours cardiogenic shock. In contrast, septic shock typically presents with warm, vasodilated extremities in the early phase, and hypovolaemic shock shows flat neck veins.</p>
+            </div>
+        </section>
+
+        <!-- ═══ DIAGNOSTIC APPROACH ═══ -->
+        <section id="diagnostic">
+            <h2>Diagnostic Approach</h2>
+
+            <h3>History</h3>
+            <p>Focus on the temporal context. Ask about chest pain, dyspnoea, orthopnoea, palpitations, and recent illnesses. A history of prior myocardial infarction, heart failure, valvular disease, or coronary interventions is critical. In patients with acute coronary syndrome, the time from symptom onset to presentation guides reperfusion strategy. In non-ischemic causes, a history of viral prodrome, alcohol use, or chemotherapy may point to myocarditis or toxic cardiomyopathy.</p>
+
+            <h3>Physical Examination</h3>
+            <p>Examine the patient from the foot of the bed. Observe respiratory effort, use of accessory muscles, and mental status. Assess <strong>jugular venous pressure</strong> — it is almost always elevated in cardiogenic shock. Palpate the pulse — it may be weak, thready, or irregular. Auscultate for S3 gallop (a sign of elevated filling pressures), murmurs (e.g., mitral regurgitation, aortic stenosis), and crackles in the lung fields. Look for hepatomegaly, ascites, and peripheral oedema as signs of right-sided failure. The <strong>cold, mottled extremity</strong> is a bedside marker of severe hypoperfusion.</p>
+
+            <h3>ECG Interpretation</h3>
+            <div class="ecg-box">
+                <strong>ECG in Cardiogenic Shock</strong><br />
+                • <strong>STEMI</strong> — acute ST-elevation indicating transmural ischemia<br />
+                • <strong>LBBB</strong> — new or presumed new left bundle branch block (may indicate acute MI)<br />
+                • <strong>ST depression / T-wave inversion</strong> — subendocardial ischemia or NSTEMI<br />
+                • <strong>Arrhythmias</strong> — atrial fibrillation, ventricular tachycardia, or bradyarrhythmias<br />
+                • <strong>Q waves</strong> — prior infarction
+            </div>
+            <p>The ECG is a rapid, bedside tool that can immediately identify an ischemic driver of shock. In patients with STEMI, emergent reperfusion is the priority. In non-ischemic presentations, the ECG may reveal rhythm disturbances, conduction delays, or evidence of strain/ hypertrophy.</p>
+
+            <h3>Laboratory Investigations</h3>
+            <ul style="padding-left:1.4rem;margin-bottom:1.2rem;">
+                <li><strong>Cardiac biomarkers:</strong> Troponin (elevated in ischemic injury), NT-proBNP (elevated in heart failure).</li>
+                <li><strong>Lactate:</strong> A marker of tissue hypoperfusion; levels &gt; 2 mmol/L indicate shock, and rising lactate despite treatment is a poor prognostic sign.</li>
+                <li><strong>Complete blood count, renal function, electrolytes, and liver enzymes:</strong> To assess end-organ perfusion and identify concurrent problems.</li>
+                <li><strong>Arterial blood gas:</strong> Evaluates oxygenation, ventilation, and acid-base status. Metabolic acidosis is common in shock.</li>
+            </ul>
+
+            <h3>Imaging</h3>
+            <p><strong>Echocardiography</strong> is the cornerstone of diagnostic imaging. It provides immediate assessment of ventricular function, wall motion abnormalities, valvular pathology, pericardial effusion, and right ventricular function. In the shocked patient, a focused bedside echocardiogram (FOCUS) can distinguish cardiogenic shock from other causes and guide urgent intervention. Chest X-ray may show pulmonary oedema, cardiomegaly, or pleural effusions.</p>
+
+            <h3>Bedside Tools</h3>
+            <div class="card card-blue">
+                <ul style="list-style:none;padding:0;margin:0;">
+                    <li style="padding:0.25rem 0;"><strong>▶ Arterial line:</strong> Continuous blood pressure monitoring and sampling.</li>
+                    <li style="padding:0.25rem 0;"><strong>▶ Central venous catheter:</strong> For CVP measurement and drug/fluid administration.</li>
+                    <li style="padding:0.25rem 0;"><strong>▶ Pulmonary artery catheter:</strong> In selected cases, provides PCWP, cardiac output, and SVR. Not routine but useful in complex or mixed shock.</li>
+                    <li style="padding:0.25rem 0;"><strong>▶ Point-of-care ultrasound:</strong> Rapid assessment of LV/RV function, IVC diameter, and pericardial effusion.</li>
+                </ul>
+            </div>
+
+            <h3>Clinical Decision-Making &amp; Risk Stratification</h3>
+            <p>Risk stratification in cardiogenic shock integrates clinical, hemodynamic, and biomarker data. The <strong>IABP-SHOCK II score</strong> and the <strong>Cardiogenic Shock Working Group (CSWG) staging</strong> (A–E) help predict mortality and guide resource allocation. In practical terms, we stratify by severity of hypotension, degree of end-organ dysfunction (lactate, creatinine, liver enzymes), and the need for escalating support. Patients who are <strong>cold, confused, and oliguric</strong> are at high risk and require intensive monitoring and aggressive intervention.</p>
+        </section>
+
+        <!-- ═══ MANAGEMENT ═══ -->
+        <section id="management">
+            <h2>Management Approach</h2>
+
+            <h3>Initial Stabilization</h3>
+            <p>The first 60 minutes are critical. Secure the airway if the patient is obtunded or hypoxaemic. Ensure adequate oxygenation — target SpO₂ ≥ 92%. Establish intravenous access (two large-bore peripheral lines or a central line). Begin continuous ECG and blood pressure monitoring. Obtain a 12-lead ECG and point-of-care echocardiogram. The goal is to rapidly identify the cause and initiate targeted therapy while preventing further deterioration.</p>
+
+            <h3>Emergency Care</h3>
+            <div class="card card-red">
+                <h4 style="margin-top:0;color:#8a1e2a;">🚨 Emergency Algorithm</h4>
+                <ol class="step-list" style="margin:0.5rem 0 0;">
+                    <li><strong>Airway &amp; Breathing:</strong> High-flow oxygen, consider non-invasive ventilation or intubation if respiratory failure.</li>
+                    <li><strong>Circulation:</strong> If hypotensive (SBP &lt; 90 mmHg), start vasopressors (norepinephrine) to maintain MAP ≥ 65 mmHg.</li>
+                    <li><strong>Identify the culprit:</strong> If STEMI, activate cath lab for urgent revascularisation. If mechanical complication, consider surgical consultation.</li>
+                    <li><strong>Inotropes:</strong> Dobutamine or milrinone in patients with low cardiac output and adequate blood pressure.</li>
+                    <li><strong>Mechanical support:</strong> Consider IABP, Impella, or VA-ECMO in refractory shock.</li>
+                </ol>
+            </div>
+
+            <h3>Stepwise Bedside Algorithm</h3>
+            <div class="card card-plain">
+                <p><strong>Step 1:</strong> Support perfusion (vasopressors, inotropes, mechanical support).<br />
+                <strong>Step 2:</strong> Treat the underlying cause (PCI for STEMI, valve replacement, antiarrhythmics, etc.).<br />
+                <strong>Step 3:</strong> Optimize hemodynamics (fluids cautiously if CVP is low, diuretics if congestion dominates).<br />
+                <strong>Step 4:</strong> Monitor and reassess — frequent clinical examination, lactate trend, and echocardiography.</p>
+            </div>
+
+            <h3>Pharmacological Management</h3>
+            <div class="drug-grid">
+                <div class="drug-item"><strong>Norepinephrine</strong> First-line vasopressor · α/β agonist · 0.05–1.0 µg/kg/min</div>
+                <div class="drug-item"><strong>Dobutamine</strong> Inotrope · β₁ agonist · 2.5–20 µg/kg/min</div>
+                <div class="drug-item"><strong>Milrinone</strong> Inodilator · PDE3 inhibitor · 0.125–0.75 µg/kg/min</div>
+                <div class="drug-item"><strong>Dopamine</strong> Alternative · low dose: renal; high dose: vasopressor</div>
+                <div class="drug-item"><strong>Vasopressin</strong> Add-on vasopressor · 0.01–0.04 units/min</div>
+                <div class="drug-item"><strong>Nitroglycerin / Nitroprusside</strong> Vasodilators · use with caution in hypotension</div>
+            </div>
+            <p class="text-small">* Doses are approximate and should be titrated to clinical response under continuous monitoring.</p>
+
+            <h3>Revascularization and Procedures</h3>
+            <p>For patients with acute myocardial infarction complicated by cardiogenic shock, <strong>urgent revascularization</strong> (PCI or CABG) is the only therapy that has been shown to reduce mortality in randomized trials (SHOCK trial). The goal is to restore flow to the infarct-related artery as quickly as possible. In patients with mechanical complications — ventricular septal rupture, acute mitral regurgitation, or free wall rupture — surgical repair is often necessary, but stabilization with mechanical support is usually required first.</p>
+
+            <h3>Special Situations</h3>
+            <ul style="padding-left:1.4rem;margin:0.8rem 0 1.2rem;">
+                <li><strong>Right ventricular shock:</strong> Often due to RV infarction or pulmonary embolism. Maintain preload (fluids), avoid vasodilators, and consider RV-specific inotropes.</li>
+                <li><strong>Fulminant myocarditis:</strong> May respond to immunosuppression or require mechanical circulatory support as a bridge to recovery.</li>
+                <li><strong>Post-cardiotomy shock:</strong> Often requires early mechanical support and careful management of bleeding and coagulation.</li>
+            </ul>
+
+            <h3>Follow-Up and Secondary Prevention</h3>
+            <p>Survivors of cardiogenic shock require comprehensive secondary prevention: optimization of heart failure therapy (ACE inhibitors, beta-blockers, MRAs), control of risk factors, and close outpatient follow-up. Many patients will have persistent ventricular dysfunction and may benefit from ICD or CRT therapy. Rehabilitation and psychosocial support are equally important.</p>
+        </section>
+
+        <!-- ═══ COMPLICATIONS ═══ -->
+        <section id="complications">
+            <h2>Complications</h2>
+            <div class="grid-2">
+                <div class="card card-red">
+                    <h4 style="margin-top:0;color:#8a1e2a;">Cardiac</h4>
+                    <ul style="padding-left:1.2rem;margin:0;">
+                        <li>Worsening myocardial ischemia</li>
+                        <li>Arrhythmias (VT/VF, bradycardia)</li>
+                        <li>Mechanical complications (VSD, MR, rupture)</li>
+                        <li>Progressive heart failure</li>
+                    </ul>
+                </div>
+                <div class="card card-red">
+                    <h4 style="margin-top:0;color:#8a1e2a;">Systemic</h4>
+                    <ul style="padding-left:1.2rem;margin:0;">
+                        <li>Acute kidney injury</li>
+                        <li>Liver dysfunction / ischaemic hepatitis</li>
+                        <li>Multiorgan failure</li>
+                        <li>Coagulopathy / DIC</li>
+                        <li>Stroke (hypoperfusion or embolic)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <strong>⚡ Remember:</strong> The prognosis in cardiogenic shock is largely determined by the severity and reversibility of the underlying cause, the timeliness of intervention, and the development of multiorgan failure. Early recognition and aggressive support are key to improving outcomes.
+            </div>
+        </section>
+
+        <!-- ═══ PITFALLS ═══ -->
+        <section id="pitfalls">
+            <h2>Common Pitfalls</h2>
+            <div class="card card-gold">
+                <ul style="padding-left:1.2rem;margin:0;">
+                    <li><strong>❌ Delaying vasopressors</strong> while waiting for definitive diagnosis — maintain MAP ≥ 65 mmHg.</li>
+                    <li><strong>❌ Over-reliance on urine output</strong> as a marker of perfusion; lactate and mental status are more reliable.</li>
+                    <li><strong>❌ Using fluids indiscriminately</strong> — in cardiogenic shock, fluid overload worsens congestion and oxygenation.</li>
+                    <li><strong>❌ Underestimating the need for mechanical support</strong> in refractory shock — early consultation saves lives.</li>
+                    <li><strong>❌ Failing to consider non-ischemic causes</strong> (e.g., myocarditis, valvular disease, arrhythmia).</li>
+                    <li><strong>❌ Cognitive error:</strong> Anchoring on a single diagnosis (e.g., "acute MI") and missing a mechanical complication.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ═══ PEARLS ═══ -->
+        <section id="pearls">
+            <h2>Clinical Pearls</h2>
+            <div class="pearl-card">The <strong>cold, clammy, confused</strong> patient with a low blood pressure and elevated JVP has cardiogenic shock until proven otherwise.</div>
+            <div class="pearl-card"><strong>Lactate clearance</strong> at 6 hours is a powerful predictor of survival — aim for a decrease of ≥ 10% per hour.</div>
+            <div class="pearl-card">In patients with acute MI and shock, <strong>emergency revascularization</strong> is the single most important intervention. Do not delay for "optimization" — the patient is already optimized by being in the cath lab.</div>
+            <div class="pearl-card"><strong>Echocardiography</strong> at the bedside is not optional; it is essential. It reveals the mechanism and guides therapy.</div>
+            <div class="pearl-card">Always consider <strong>right ventricular involvement</strong> — RV shock requires volume and inotropic support, not diuretics.</div>
+            <div class="pearl-card">Mechanical circulatory support (IABP, Impella, ECMO) is not a destination — it is a <strong>bridge</strong> to recovery, revascularization, or transplantation.</div>
+        </section>
+
+        <!-- ═══ TAKE-HOME ═══ -->
+        <section id="takehome">
+            <h2>Take-Home Messages</h2>
+            <div class="take-home">
+                <h3 style="margin-top:0;">10 Key Points for Clinical Practice</h3>
+                <ul>
+                    <li>Cardiogenic shock is a state of low cardiac output with elevated filling pressures and end-organ hypoperfusion.</li>
+                    <li>Early recognition and differentiation from other shock types is essential.</li>
+                    <li>Maintain MAP ≥ 65 mmHg with vasopressors (norepinephrine first-line).</li>
+                    <li>Inotropic support (dobutamine, milrinone) should be added in patients with persistent low output.</li>
+                    <li>Echocardiography is the diagnostic cornerstone — use it early and repeatedly.</li>
+                    <li>For STEMI with shock, urgent PCI is the standard of care (SHOCK trial).</li>
+                    <li>Mechanical complications (VSD, MR, rupture) require surgical consultation and often mechanical support.</li>
+                    <li>Lactate trend and mental status are better markers of response than urine output alone.</li>
+                    <li>Mechanical circulatory support is indicated in refractory shock and as a bridge to recovery or definitive therapy.</li>
+                    <li>Survivors require comprehensive secondary prevention and close follow-up.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ═══ REFERENCES ═══ -->
+        <section id="references">
+            <h2>References and Further Reading</h2>
+            <ol class="ref-list">
+                <li>Hochman JS, et al. Early revascularization in acute myocardial infarction complicated by cardiogenic shock. <em>N Engl J Med</em>. 1999;341(9):625-634. (SHOCK Trial)</li>
+                <li>Thiele H, et al. Intra-aortic balloon pump in cardiogenic shock complicating acute myocardial infarction. <em>N Engl J Med</em>. 2012;367(14):1287-1296. (IABP-SHOCK II)</li>
+                <li>van Diepen S, et al. Contemporary management of cardiogenic shock: a scientific statement from the AHA. <em>Circulation</em>. 2017;136(16):e232-e268.</li>
+                <li>Mebazaa A, et al. Clinical practice update on management of cardiogenic shock. <em>Eur Heart J</em>. 2018;39(10):842-850.</li>
+                <li>Fang JC, et al. The role of echocardiography in the management of cardiogenic shock. <em>J Am Soc Echocardiogr</em>. 2015;28(3):249-266.</li>
+                <li>Hernandez G, et al. Lactate clearance in septic shock and cardiogenic shock. <em>Intensive Care Med</em>. 2019;45(5):624-633.</li>
+            </ol>
+        </section>
+
+        <!-- ═══ FOOTER ═══ -->
+        <footer class="footer">
+            <div class="brand">Dr. Hamid Fazal's Clinical Cardiology &amp; Cardiovascular Medicine Series</div>
+            <div style="margin:0.3rem 0 0.1rem;">
+                <span class="sep">◆</span> Exploring Cardiovascular Medicine Through Clinical Reasoning, Evidence, and Compassionate Care <span class="sep">◆</span>
+            </div>
+            <div style="margin-top:0.4rem;font-size:0.78rem;color:#5a7a9a;">
+                Cardiogenic Shock · Single-file resource for residents, interns, and students · &copy; 2026
+            </div>
+        </footer>
+
+    </div>
+    <!-- end container -->
+
+</body>
+</html>
